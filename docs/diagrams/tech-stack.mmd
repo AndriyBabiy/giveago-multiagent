@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph AI_Layer[AI Layer]
+        LLM[LLM Providers\nOpenAI / Anthropic / Groq / Ollama]
+    end
+
+    subgraph Agent_Framework[Agent Framework]
+        BU[browser-use\nBrowser Automation + Vision]
+        PAI[Pydantic AI\nStructured Output]
+    end
+
+    subgraph Orchestration
+        LG[LangGraph\nState Machine + Workflow]
+    end
+
+    subgraph Browser_Automation[Browser Automation]
+        PW[Playwright\nChromium Control]
+    end
+
+    subgraph Asset_Handling[Asset Handling]
+        AIO[aiohttp + aiofiles\nAsync Downloads]
+    end
+
+    LLM --> BU
+    LLM --> PAI
+    BU --> LG
+    PAI --> LG
+    BU --> PW
+    LG --> AIO

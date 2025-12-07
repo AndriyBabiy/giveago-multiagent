@@ -1,0 +1,49 @@
+# Multi-Agent Website Cloning System Dependencies
+# Python >= 3.11 required
+
+# Core browser automation
+browser-use>=0.10.1
+
+# Multi-agent orchestration
+langgraph>=1.0.4
+langgraph-checkpoint>=2.0.0
+langgraph-supervisor>=0.0.1
+
+# Structured agent outputs
+pydantic-ai>=1.27.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# LLM providers for LangChain/LangGraph
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langchain-anthropic>=0.2.0
+langchain-google-genai>=2.0.0
+langchain-groq>=0.2.0
+langchain-ollama>=0.2.0
+
+# Browser automation
+playwright>=1.40.0
+playwright-stealth>=1.0.6
+
+# Web scraping utilities
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# Async support
+aiohttp>=3.9.0
+aiofiles>=23.0.0
+
+# SSL certificate handling (fixes macOS issues)
+certifi>=2024.0.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+
+# Development utilities
+rich>=13.0.0  # Pretty console output

@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Scraper: START
+
+    Scraper --> Evaluator: Content extracted
+
+    Evaluator --> Router: Quality assessed
+
+    Router --> AssetProcessor: score >= threshold OR max_iterations
+    Router --> Optimizer: score < threshold
+
+    Optimizer --> Scraper: Improved strategy
+
+    AssetProcessor --> Finalize: Assets downloaded
+
+    Finalize --> [*]: END

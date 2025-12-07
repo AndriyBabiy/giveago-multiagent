@@ -1,0 +1,58 @@
+classDiagram
+    class BaseAgent {
+        +name: str
+        +description: str
+        +process task context
+        +validate task
+        +pre_process task context
+        +post_process result
+        +run task kwargs
+        +arun task kwargs
+    }
+
+    class ScraperAgent {
+        +browser_config: BrowserConfig
+        +max_steps: int
+        +use_vision: bool
+        +scrape url
+        -_create_tools
+    }
+
+    class EvaluatorAgent {
+        -_agent: PydanticAI Agent
+        +evaluate html url
+        +quick_evaluate html
+    }
+
+    class OptimizerAgent {
+        -_agent: PydanticAI Agent
+        +optimize
+        +get_improved_prompt
+    }
+
+    BaseAgent <|-- ScraperAgent
+    BaseAgent <|-- EvaluatorAgent
+    BaseAgent <|-- OptimizerAgent
+
+    class WebsiteCloneQuality {
+        +completeness_score: float
+        +asset_coverage: float
+        +structure_accuracy: float
+        +has_main_content: bool
+        +has_navigation: bool
+        +has_footer: bool
+        +issues: List
+        +recommendations: List
+        +overall_score
+    }
+
+    class OptimizationStrategy {
+        +priority_actions: List
+        +wait_strategies: List
+        +scroll_actions: List
+        +click_actions: List
+        +modified_task_prompt: str
+    }
+
+    EvaluatorAgent ..> WebsiteCloneQuality : produces
+    OptimizerAgent ..> OptimizationStrategy : produces

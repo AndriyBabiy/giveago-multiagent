@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant WF as LangGraph Workflow
+    participant S as Scraper Agent
+    participant B as Browser Playwright
+    participant E as Evaluator Agent
+    participant O as Optimizer Agent
+    participant A as Asset Processor
+
+    U->>WF: clone_website url
+
+    loop Until quality >= threshold or max_iterations
+        WF->>S: scraper_node state
+        S->>B: Navigate and Extract
+        B-->>S: HTML + Assets
+        S-->>WF: Update state
+
+        WF->>E: evaluator_node state
+        E-->>WF: WebsiteCloneQuality
+
+        alt quality < threshold
+            WF->>O: optimizer_node state
+            O-->>WF: OptimizationStrategy
+        end
+    end
+
+    WF->>A: asset_processor_node state
+    A-->>WF: Downloaded assets
+
+    WF->>WF: finalize_node state
+    WF-->>U: CloningState result

@@ -1,0 +1,20 @@
+flowchart TD
+    START([Start]) --> INIT[Initialize State\niteration=0, quality=0]
+    INIT --> SCRAPE
+
+    subgraph Optimization_Loop[Optimization Loop]
+        SCRAPE[Scraper Agent\nExtract HTML + Assets]
+        EVAL[Evaluator Agent\nAssess Quality]
+        CHECK{Quality >= 90%\nOR iterations >= max?}
+        OPT[Optimizer Agent\nGenerate Strategy]
+
+        SCRAPE --> EVAL
+        EVAL --> CHECK
+        CHECK -->|No| OPT
+        OPT -->|iteration++| SCRAPE
+    end
+
+    CHECK -->|Yes| ASSET[Asset Processor\nDownload CSS/JS/Images]
+    ASSET --> REWRITE[URL Rewriter\nUpdate References]
+    REWRITE --> SAVE[Output Manager\nSave to Directory]
+    SAVE --> DONE([Complete])

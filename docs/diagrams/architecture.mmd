@@ -1,0 +1,51 @@
+flowchart TB
+    subgraph Input
+        URL[Target URL]
+    end
+
+    subgraph LangGraph_Orchestration[LangGraph Orchestration]
+        direction TB
+        WF[StateGraph Workflow]
+
+        subgraph Agents[Multi-Agent System]
+            SA[Scraper Agent\nbrowser-use + Vision]
+            EA[Evaluator Agent\nPydantic AI]
+            OA[Optimizer Agent\nPydantic AI]
+        end
+
+        subgraph State[Shared State]
+            HTML[scraped_html]
+            QUAL[quality_score]
+            ITER[iteration]
+        end
+    end
+
+    subgraph Asset_Processing[Asset Processing]
+        AD[Asset Downloader]
+        RW[URL Rewriter]
+        OM[Output Manager]
+    end
+
+    subgraph Output
+        DIR[Local Directory]
+        IDX[index.html]
+        CSS[css/]
+        JS[js/]
+        IMG[images/]
+    end
+
+    URL --> WF
+    WF --> SA
+    SA --> State
+    State --> EA
+    EA --> State
+    State --> OA
+    OA --> SA
+    State --> AD
+    AD --> RW
+    RW --> OM
+    OM --> DIR
+    DIR --> IDX
+    DIR --> CSS
+    DIR --> JS
+    DIR --> IMG

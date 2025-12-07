@@ -1,0 +1,8 @@
+flowchart LR
+    A[Target URL] --> B[Scraper Agent]
+    B --> C[Evaluator Agent]
+    C --> D{Quality >= 90%?}
+    D -->|Yes| E[Asset Processor]
+    D -->|No| F[Optimizer Agent]
+    F --> B
+    E --> G[Local Clone]
